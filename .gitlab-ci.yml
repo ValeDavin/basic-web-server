@@ -1,0 +1,19 @@
+stages:
+  - check
+  - deploy
+
+lint_html:
+  stage: check
+  image: node:latest
+  script:
+    - npm install -g htmlhint
+    - htmlhint "src/**/*.html"
+
+deploy_to_staging:
+  stage: deploy
+  script:
+    - echo "Deploying to staging environment..."
+    - mkdir -p /tmp/deploy/
+    - cp index.html /tmp/deploy/
+  only:
+    - master
